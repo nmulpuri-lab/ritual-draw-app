@@ -1,0 +1,163 @@
+.ad-slot {
+  margin: 2rem 0;
+}
+
+.ad-container {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ad-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ad-container.gambling-ad {
+  border: 2px solid #f5576c;
+}
+
+.gambling-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, rgba(245, 87, 108, 0.95) 0%, rgba(255, 87, 108, 0.95) 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.overlay-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+}
+
+.overlay-text {
+  font-size: 0.75rem;
+}
+
+.ad-content {
+  cursor: pointer;
+  position: relative;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ad-text {
+  padding: 2rem;
+  text-align: center;
+}
+
+.ad-title {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.ad-advertiser {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.ad-cta {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.ad-cta:hover {
+  transform: scale(1.05);
+}
+
+.ad-next {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background 0.3s;
+  z-index: 5;
+}
+
+.ad-next:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.gambling-disclaimer {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: #fff3cd;
+  border-left: 4px solid #f5576c;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.gambling-disclaimer small {
+  color: #856404;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.gambling-disclaimer strong {
+  color: #f5576c;
+}
+
+@media (max-width: 768px) {
+  .ad-content {
+    min-height: 150px;
+  }
+
+  .ad-text {
+    padding: 1.5rem;
+  }
+
+  .ad-title {
+    font-size: 1.2rem;
+  }
+
+  .gambling-overlay {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+  }
+
+  .ad-next {
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+    right: 0.5rem;
+  }
+}
+

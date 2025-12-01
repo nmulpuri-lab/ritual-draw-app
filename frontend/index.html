@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Ritual Draw - UK/Ireland Sports Fans</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            color: white;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Age Gate Styles */
+        .age-gate-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .age-gate-card {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .age-gate-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .age-gate-header h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkbox-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-input {
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+
+        .error-message {
+            padding: 0.75rem;
+            background: #f8d7da;
+            color: #721c24;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        /* Draw Card Styles */
+        .draw-card {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        .draw-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .streak-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .draw-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .draw-category {
+            font-size: 1.2rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .draw-item {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Leaderboard Styles */
+        .leaderboard-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .leaderboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .leaderboard-item.current-user {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* Ad Slot Styles */
+        .ad-container {
+            position: relative;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        .gambling-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, rgba(245, 87, 108, 0.95) 0%, rgba(255, 87, 108, 0.95) 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .ad-content {
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .ad-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .draw-item {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="loading-container">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5001';
+        let currentUser = null;
+        let currentView = 'draw';
+
+        // Initialize app
+        async function init() {
+            const userId = localStorage.getItem('userId');
+            if (userId) {
+                await fetchUser(userId);
+            } else {
+                await createUser();
+            }
+        }
+
+        async function createUser() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/users`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: `User_${Date.now()}`,
+                        email: `user_${Date.now()}@example.com`,
+                        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                        country: 'UK'
+                    })
+                });
+                const user = await response.json();
+                localStorage.setItem('userId', user.id);
+                currentUser = user;
+                
+                if (!user.is_age_verified) {
+                    showAgeGate();
+                } else {
+                    renderApp();
+                }
+            } catch (error) {
+                console.error('Error creating user:', error);
+                document.getElementById('app').innerHTML = '<div class="card"><h2>Error</h2><p>Could not connect to backend. Make sure the server is running on port 5001.</p></div>';
+            }
+        }
+
+        async function fetchUser(userId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/users/${userId}`);
+                const user = await response.json();
+                currentUser = user;
+                
+                if (!user.is_age_verified) {
+                    showAgeGate();
+                } else {
+                    renderApp();
+                }
+            } catch (error) {
+                console.error('Error fetching user:', error);
+                await createUser();
+            }
+        }
+
+        function showAgeGate() {
+            document.getElementById('app').innerHTML = `
+                <div class="age-gate-container">
+                    <div class="age-gate-card">
+                        <div class="age-gate-header">
+                            <h2>Age Verification</h2>
+                            <p>Please verify your age to access all content</p>
+                        </div>
+                        <form id="ageGateForm">
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="ageCheck" required>
+                                    <span>I confirm that I am 18 years of age or older</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="dob">Date of Birth</label>
+                                <input type="date" id="dob" class="form-input" required>
+                            </div>
+                            <div id="ageError" class="error-message" style="display: none;"></div>
+                            <div class="button-group">
+                                <button type="submit" class="btn btn-primary">Verify Age</button>
+                                <button type="button" class="btn btn-secondary" onclick="skipAgeGate()">Skip (Safe Content Only)</button>
+                            </div>
+                        </form>
+                        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee; text-align: center; font-size: 0.85rem; color: #666;">
+                            <strong style="color: #f5576c;">18+ Only:</strong> Gambling content is restricted to users 18 years and older. Please play responsibly.
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('ageGateForm').addEventListener('submit', handleAgeVerification);
+        }
+
+        async function handleAgeVerification(e) {
+            e.preventDefault();
+            const isVerified = document.getElementById('ageCheck').checked;
+            const dob = document.getElementById('dob').value;
+            const errorDiv = document.getElementById('ageError');
+
+            if (!isVerified) {
+                errorDiv.textContent = 'Please confirm you are 18 or older';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            if (!dob) {
+                errorDiv.textContent = 'Please enter your date of birth';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            // Calculate age
+            const today = new Date();
+            const birthDate = new Date(dob);
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            if (age < 18) {
+                errorDiv.textContent = 'You must be 18 or older to access gambling content';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/users/${currentUser.id}/age-verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        is_age_verified: true,
+                        date_of_birth: dob
+                    })
+                });
+                currentUser = await response.json();
+                renderApp();
+            } catch (error) {
+                console.error('Error verifying age:', error);
+            }
+        }
+
+        async function skipAgeGate() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/users/${currentUser.id}/age-verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        is_age_verified: false
+                    })
+                });
+                currentUser = await response.json();
+                renderApp();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function renderApp() {
+            const nav = `
+                <nav class="navbar">
+                    <div class="logo">⚽ Daily Ritual Draw</div>
+                    <div class="nav-links">
+                        <a onclick="showView('draw')">Draw</a>
+                        <a onclick="showView('leaderboard')">Leaderboard</a>
+                        <a onclick="showView('profile')">Profile</a>
+                    </div>
+                </nav>
+            `;
+
+            if (currentView === 'draw') {
+                renderDrawView(nav);
+            } else if (currentView === 'leaderboard') {
+                renderLeaderboardView(nav);
+            } else if (currentView === 'profile') {
+                renderProfileView(nav);
+            }
+        }
+
+        async function renderDrawView(nav) {
+            document.getElementById('app').innerHTML = nav + '<div class="container"><div class="card"><div class="loading-container"><div class="spinner"></div></div></div></div>';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/users/${currentUser.id}/draw`);
+                const data = await response.json();
+                const draw = data.draw;
+                const streak = data.user_streak;
+
+                // Fetch ads
+                const adsResponse = await fetch(`${API_BASE_URL}/api/users/${currentUser.id}/ads`);
+                const adsData = await adsResponse.json();
+                const ads = adsData.ads || [];
+
+                const drawDate = new Date(draw.draw_date);
+                const formattedDate = drawDate.toLocaleDateString('en-GB', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                let adsHtml = '';
+                if (ads.length > 0) {
+                    const ad = ads[0];
+                    const isGambling = ad.ad_type === 'gambling';
+                    adsHtml = `
+                        <div class="ad-container" ${isGambling ? 'style="border: 2px solid #f5576c;"' : ''}>
+                            ${isGambling ? `
+                                <div class="gambling-overlay">
+                                    <div>18+ Only</div>
+                                    <div>Play Responsibly</div>
+                                </div>
+                            ` : ''}
+                            <div class="ad-content" onclick="window.open('${ad.click_url}', '_blank')">
+                                <h3 class="ad-title">${ad.title}</h3>
+                                ${ad.advertiser ? `<p>Sponsored by ${ad.advertiser}</p>` : ''}
+                            </div>
+                        </div>
+                        ${isGambling ? `
+                            <div style="margin-top: 0.5rem; padding: 0.75rem; background: #fff3cd; border-left: 4px solid #f5576c; border-radius: 4px; text-align: center; font-size: 0.8rem; color: #856404;">
+                                <strong style="color: #f5576c;">18+ Only.</strong> Gambling can be addictive. Please play responsibly. BeGambleAware.org
+                            </div>
+                        ` : ''}
+                    `;
+                }
+
+                document.getElementById('app').innerHTML = nav + `
+                    <div class="container">
+                        <div class="draw-card">
+                            <div class="streak-badge">🔥 ${streak} Day Streak</div>
+                            <div>
+                                <h2 class="draw-title">Today's Ritual</h2>
+                                <div class="draw-category">${draw.category}</div>
+                                <div class="draw-item">${draw.item}</div>
+                                <div style="font-size: 1rem; color: #666; margin-top: 1rem;">${formattedDate}</div>
+                            </div>
+                            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+                                <p style="color: #666; font-style: italic;">Unlock your daily ritual at 9:00 AM local time!</p>
+                            </div>
+                        </div>
+                        ${adsHtml}
+                    </div>
+                `;
+            } catch (error) {
+                document.getElementById('app').innerHTML = nav + `
+                    <div class="container">
+                        <div class="card">
+                            <h2>Error</h2>
+                            <p>Failed to load draw. Please try again.</p>
+                            <button class="btn btn-primary" onclick="renderDrawView('${nav}')">Retry</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        async function renderLeaderboardView(nav) {
+            document.getElementById('app').innerHTML = nav + '<div class="container"><div class="card"><div class="loading-container"><div class="spinner"></div></div></div></div>';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/leaderboard`);
+                const data = await response.json();
+                const leaderboard = data.leaderboard || [];
+
+                let leaderboardHtml = leaderboard.map((entry, index) => {
+                    const rank = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`;
+                    const isCurrentUser = entry.user_id === currentUser.id;
+                    return `
+                        <div class="leaderboard-item ${isCurrentUser ? 'current-user' : ''}">
+                            <div style="font-size: 1.5rem; font-weight: bold; min-width: 60px;">${rank}</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 1.2rem; font-weight: 600;">${entry.username || `User ${entry.user_id}`}</div>
+                                <div style="font-size: 0.9rem; opacity: 0.8;">${entry.city}, ${entry.country}</div>
+                            </div>
+                            <div style="font-size: 1.2rem; font-weight: bold;">🔥 ${entry.streak} ${entry.streak === 1 ? 'day' : 'days'}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('app').innerHTML = nav + `
+                    <div class="container">
+                        <div class="card">
+                            <h2 class="leaderboard-title">Regional Leaderboard</h2>
+                            ${leaderboard.length === 0 ? '<p style="text-align: center; padding: 3rem;">No entries yet. Be the first!</p>' : `
+                                <div class="leaderboard-list">${leaderboardHtml}</div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                document.getElementById('app').innerHTML = nav + `
+                    <div class="container">
+                        <div class="card">
+                            <h2>Error</h2>
+                            <p>Failed to load leaderboard.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderProfileView(nav) {
+            document.getElementById('app').innerHTML = nav + `
+                <div class="container">
+                    <div class="card">
+                        <h2 style="text-align: center; margin-bottom: 2rem;">Your Profile</h2>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                            <div style="text-align: center; padding: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white;">
+                                <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;">${currentUser.current_streak}</div>
+                                <div style="font-size: 0.9rem; opacity: 0.9;">Current Streak</div>
+                            </div>
+                            <div style="text-align: center; padding: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white;">
+                                <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;">${currentUser.longest_streak}</div>
+                                <div style="font-size: 0.9rem; opacity: 0.9;">Longest Streak</div>
+                            </div>
+                            <div style="text-align: center; padding: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white;">
+                                <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;">${currentUser.is_age_verified ? '✓' : '✗'}</div>
+                                <div style="font-size: 0.9rem; opacity: 0.9;">Age Verified</div>
+                            </div>
+                        </div>
+                        <div style="color: #666; text-align: center;">
+                            <p><strong>Username:</strong> ${currentUser.username}</p>
+                            <p><strong>Location:</strong> ${currentUser.city || 'Not set'}, ${currentUser.country}</p>
+                            <p><strong>Timezone:</strong> ${currentUser.timezone}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showView(view) {
+            currentView = view;
+            renderApp();
+        }
+
+        // Make functions global
+        window.skipAgeGate = skipAgeGate;
+        window.showView = showView;
+        window.renderDrawView = renderDrawView;
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
+
